@@ -1,0 +1,106 @@
+<view class="container">
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <view class="input-group">
+      <text class="input-label">股票代码/名称：</text>
+      <input class="input-field" placeholder="输入股票代码或拼音简称"
+             bindinput="onStockCodeInput" value="{{displayValue}}" />
+    </view>
+
+    <!-- 股票建议列表 -->
+    <view wx:if="{{stockSuggestions.length > 0}}" class="suggestions-container">
+      <view class="suggestion-item"
+            wx:for="{{stockSuggestions}}"
+            wx:key="stock_code"
+            bindtap="selectStock"
+            data-code="{{item.stock_code}}"
+            data-name="{{item.stock_name}}">
+        <text class="suggestion-code">{{item.stock_code}}</text>
+        <text class="suggestion-name">{{item.stock_name}}</text>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">分析周期：</text>
+      <picker mode="selector"
+              range="{{rpsPeriods}}"
+              range-key="display"
+              value="{{selectedPeriodIndex}}"
+              bindchange="onPeriodChange">
+        <view class="input-field">{{selectedPeriod || '请选择分析周期'}}</view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="queryStrength">查询分析</button>
+  </view>
+
+  <!-- 区域1：强度分析（当前数据） - 始终显示框架 -->
+  <view class="strength-current-section">
+    <view class="section-title">强度分析</view>
+
+    <!-- 股票RPS信息卡片 -->
+    <view class="rps-card">
+      <view class="card-header">
+        <text class="card-title">{{stockName || '股票名称'}} - {{selectedPeriod}}</text>
+      </view>
+      <view class="card-body">
+        <view class="rps-item">
+          <text class="rps-label">RPS评分</text>
+          <text class="rps-value {{stockRpsData.scoreClass}}">{{stockRpsData.rpsScore || '--'}}</text>
+        </view>
+        <view class="rps-item">
+          <text class="rps-label">全市场排名</text>
+          <text class="rps-value">{{stockRpsData.rankPosition || '--'}}</text>
+        </view>
+        <view class="rps-item">
+          <text class="rps-label">RPS涨幅</text>
+          <text class="rps-value {{stockRpsData.rpsValue === '--' ? '' : (stockRpsData.rpsValue >= 0 ? 'positive' : 'negative')}}">
+            <block wx:if="{{stockRpsData.rpsValue === '--' || !stockRpsData.rpsValue}}">--</block>
+            <block wx:else>{{stockRpsData.rpsValue >= 0 ? '+' : ''}}{{stockRpsData.rpsValue}}%</block>
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 行业RPS信息卡片 -->
+    <view class="rps-card">
+      <view class="card-header">
+        <text class="card-title">所属行业：{{industryRpsData.industryName || '行业名称'}}</text>
+      </view>
+      <view class="card-body">
+        <view class="rps-item">
+          <text class="rps-label">行业RPS评分</text>
+          <text class="rps-value {{industryRpsData.scoreClass}}">{{industryRpsData.rpsScore || '--'}}</text>
+        </view>
+        <view class="rps-item">
+          <text class="rps-label">行业排名</text>
+          <text class="rps-value">{{industryRpsData.rankPosition || '--'}}</text>
+        </view>
+        <view class="rps-item">
+          <text class="rps-label">行业内排名</text>
+          <text class="rps-value">{{industryRankInfo.rankText || '--'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 区域2：历史强度分析（趋势图表） - 始终显示框架 -->
+  <view class="strength-history-section">
+    <view class="section-title">历史强度分析</view>
+
+    <!-- K线图 -->
+    <view class="chart-container-tight">
+      <canvas canvas-id="klineChart" class="kline-chart"></canvas>
+    </view>
+
+    <!-- 股票RPS趋势图 -->
+    <view class="chart-container-tight">
+      <canvas canvas-id="rpsChart" class="rps-chart"></canvas>
+    </view>
+
+    <!-- 行业RPS趋势图 -->
+    <view class="chart-container-tight">
+      <canvas canvas-id="industryRpsChart" class="industry-rps-chart"></canvas>
+    </view>
+  </view>
+</view>

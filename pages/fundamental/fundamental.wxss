@@ -1,0 +1,411 @@
+.input-section {
+  width: 100%;
+  padding: 30rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.input-group {
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap; /* 确保不换行 */
+}
+
+.input-label {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  min-width: 240rpx;
+  line-height: 64rpx; /* 与输入框高度一致，实现垂直居中 */
+}
+
+.input-field {
+  width: 400rpx; /* 固定宽度，比之前更短 */
+  padding: 16rpx 24rpx; /* 减少上下padding，保持左右padding */
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  background-color: #fff;
+  margin-left: 20rpx; /* 向右移动一点 */
+  line-height: 32rpx; /* 与字体大小一致 */
+  height: 64rpx; /* 固定高度: 16*2 + 32 = 64rpx */
+  box-sizing: border-box; /* 确保padding包含在height内 */
+  display: flex;
+  align-items: center; /* 文字垂直居中 */
+}
+
+/* 股票建议列表样式 */
+.suggestions-container {
+  position: relative;
+  margin-top: 10rpx;
+  margin-left: 280rpx; /* 与调整后的标签和间距对齐: 240 + 20 + 20 */
+  margin-right: 0;
+  width: 400rpx; /* 与输入框同宽 */
+  background-color: white;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  max-height: 400rpx;
+  overflow-y: auto;
+  z-index: 999;
+}
+
+.suggestion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background-color: white;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:active {
+  background-color: #f5f5f5;
+}
+
+.suggestion-code {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #2196f3;
+  min-width: 140rpx;
+}
+
+.suggestion-name {
+  font-size: 26rpx;
+  color: #666;
+  flex: 1;
+  text-align: right;
+}
+
+.result-container {
+  width: 100%;
+  margin-top: 30rpx;
+}
+
+.info-item {
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #eee;
+  font-size: 30rpx;
+  color: #666;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.chart-section {
+  width: 100%;
+  margin-top: 40rpx;
+  padding: 30rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+/* EPS图表头部（标题+Toggle按钮） */
+.eps-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10rpx 0;
+}
+
+.eps-chart-title {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: normal;
+}
+
+/* EPS模式Toggle按钮样式 */
+.eps-mode-toggle {
+  display: flex;
+}
+
+.toggle-btn {
+  width: 80rpx;
+  padding: 8rpx 0;
+  text-align: center;
+  border: 2rpx solid #ddd;
+  background-color: #fff;
+  color: #666;
+  font-size: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:first-child {
+  border-top-left-radius: 20rpx;
+  border-bottom-left-radius: 20rpx;
+  border-right: none;
+}
+
+.toggle-btn:last-child {
+  border-top-right-radius: 20rpx;
+  border-bottom-right-radius: 20rpx;
+}
+
+.toggle-btn.active {
+  background-color: #1e88e5;
+  color: #fff;
+  border-color: #1e88e5;
+  font-weight: bold;
+}
+
+/* 增长率类型选择器样式 */
+.growth-type-selector {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20rpx;
+}
+
+.selector-display {
+  padding: 10rpx 20rpx;
+  background-color: #f0f0f0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+  border: 1rpx solid #ddd;
+}
+
+/* 图表容器样式 */
+.growth-chart-container {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 30rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.growth-chart {
+  width: 100%;
+  height: 100%;
+}
+
+/* EPS柱状图容器样式 */
+.eps-bar-chart-container {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 50rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.eps-bar-chart {
+  width: 100%;
+  height: 100%;
+}
+
+.eps-score-chart-container {
+  width: 100%;
+  height: 350rpx;
+  margin-top: 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.eps-score-chart {
+  width: 100%;
+  height: 100%;
+}
+
+
+
+.btn-refresh {
+  width: 200rpx;
+  height: 60rpx;
+  background-color: #4caf50;
+  color: white;
+  font-size: 28rpx;
+  border-radius: 30rpx;
+  margin: 20rpx 0;
+}
+
+.ranking-list {
+  height: 600rpx;
+  background-color: #f9f9f9;
+  border-radius: 10rpx;
+  padding: 20rpx;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: white;
+  margin-bottom: 10rpx;
+  border-radius: 10rpx;
+}
+
+.rank-number {
+  width: 60rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1e88e5;
+}
+
+.stock-code {
+  width: 150rpx;
+  font-size: 30rpx;
+  color: #333;
+  margin-left: 20rpx;
+}
+
+.stock-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #666;
+  margin-left: 20rpx;
+}
+
+.eps-score {
+  font-size: 30rpx;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+/* EPS分析结果表格样式 */
+.eps-result-section {
+  width: 100%;
+  margin-top: 30rpx;
+  padding: 30rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.eps-table-container {
+  overflow-x: auto;
+  margin-top: 20rpx;
+}
+
+.eps-table {
+  width: 100%;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  background-color: #f5f5f5;
+  font-weight: bold;
+  border-bottom: 2rpx solid #e0e0e0;
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.header-cell, .data-cell {
+  flex: 1;
+  min-width: 0;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  font-size: 28rpx;
+  border-right: 1rpx solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.header-cell:last-child, .data-cell:last-child {
+  border-right: none;
+}
+
+.metric-name {
+  flex: 2;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.header-cell {
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+.data-cell {
+  color: #666;
+  background-color: white;
+}
+
+/* EPS综合评分特殊样式 - 去除闪烁发光效果 */
+.total-score {
+  background-color: #f5f5f5 !important; /* 改为和表头一样的浅灰色背景 */
+  color: #333 !important; /* 改为普通的深色文字 */
+  font-weight: bold !important;
+  font-size: 32rpx !important;
+  /* 移除动画效果 */
+}
+
+/* 星级样式 - 统一简化版本 */
+.star-cell {
+  justify-content: center;
+}
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 统一的星星样式 */
+.star-rating .star {
+  font-size: 32rpx !important;
+  margin: 0 2rpx !important;
+  color: #ddd !important;
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+.star-rating .star.empty {
+  color: #ddd !important;
+}
+
+.star-rating .star.filled.star-yellow {
+  color: #ffd700 !important;
+}
+
+.star-rating .star.half.star-yellow {
+  background: linear-gradient(90deg, #ffd700 50%, #ddd 50%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.star-rating .star.filled.star-red {
+  color: #ff4757 !important;
+}
+
+.star-rating .star.half.star-red {
+  background: linear-gradient(90deg, #ff4757 50%, #ddd 50%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.star-rating .star.filled.star-green {
+  color: #26d0ce !important;
+}
+
+.star-rating .star.half.star-green {
+  background: linear-gradient(90deg, #26d0ce 50%, #ddd 50%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}

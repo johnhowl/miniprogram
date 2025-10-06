@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/fundamental/fundamental",
+    "pages/market/market",
+    "pages/pattern/pattern",
+    "pages/strength/strength"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1976d2",
+    "navigationBarTitleText": "CAN-SLIM投资分析",
+    "navigationBarTextStyle": "white"
+  }
+}

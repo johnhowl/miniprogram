@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="welcome-section">
+    <text class="title">CAN-SLIM策略炒股</text>
+    <text class="subtitle">专业的股票分析工具</text>
+    
+    <view class="feature-grid">
+      <navigator url="/pages/fundamental/fundamental" open-type="navigate" class="feature-card">
+        <text class="feature-icon">📊</text>
+        <text class="feature-title">基本面分析</text>
+        <text class="feature-desc">EPS增长率分析</text>
+      </navigator>
+
+      <navigator url="/pages/strength/strength" open-type="navigate" class="feature-card">
+        <text class="feature-icon">💪</text>
+        <text class="feature-title">股票强度</text>
+        <text class="feature-desc">相对强度分析</text>
+      </navigator>
+
+      <navigator url="/pages/pattern/pattern" open-type="navigate" class="feature-card">
+        <text class="feature-icon">📈</text>
+        <text class="feature-title">股票形态</text>
+        <text class="feature-desc">技术形态识别</text>
+      </navigator>
+
+      <navigator url="/pages/market/market" open-type="navigate" class="feature-card">
+        <text class="feature-icon">🌐</text>
+        <text class="feature-title">大盘分析</text>
+        <text class="feature-desc">市场趋势分析</text>
+      </navigator>
+    </view>
+  </view>
+</view>

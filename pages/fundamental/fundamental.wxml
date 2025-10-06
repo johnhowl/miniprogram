@@ -1,0 +1,99 @@
+<view class="container">
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <view class="input-group">
+      <text class="input-label">股票代码/名称：</text>
+      <input class="input-field" placeholder="输入股票代码或拼音简称" 
+             bindinput="onStockCodeInput" value="{{displayValue}}" />
+    </view>
+    
+    <!-- 股票建议列表 -->
+    <view wx:if="{{stockSuggestions.length > 0}}" class="suggestions-container">
+      <view class="suggestion-item" 
+            wx:for="{{stockSuggestions}}" 
+            wx:key="stock_code"
+            bindtap="selectStock"
+            data-code="{{item.stock_code}}"
+            data-name="{{item.stock_name}}">
+        <text class="suggestion-code">{{item.stock_code}}</text>
+        <text class="suggestion-name">{{item.stock_name}}</text>
+      </view>
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">报告期：</text>
+      <picker mode="selector" 
+              range="{{reportPeriods}}" 
+              range-key="display"
+              value="{{selectedPeriodIndex}}" 
+              bindchange="onPeriodChange">
+        <view class="input-field">{{selectedPeriod || '请选择报告期'}}</view>
+      </picker>
+    </view>
+    
+    <button class="btn-primary" bindtap="queryEPS">查询分析</button>
+  </view>
+
+  <!-- EPS分析结果表格 - 始终显示 -->
+  <view class="eps-result-section">
+    <view class="section-title">EPS分析结果</view>
+    <view class="eps-table-container">
+      <view class="eps-table">
+        <!-- 表头 -->
+        <view class="table-header">
+          <view class="header-cell metric-name">指标</view>
+          <view class="header-cell">排名</view>
+          <view class="header-cell">分数</view>
+          <view class="header-cell">星级</view>
+        </view>
+        
+        <!-- 数据行 -->
+        <view class="table-row" wx:for="{{epsTableData}}" wx:key="key">
+          <view class="data-cell metric-name {{item.isTotal ? 'total-score' : ''}}">
+            {{item.name}}
+          </view>
+          <view class="data-cell {{item.isTotal ? 'total-score' : ''}}">
+            {{item.rank || '—'}}
+          </view>
+          <view class="data-cell {{item.isTotal ? 'total-score' : ''}}">
+            {{item.score || '—'}}
+          </view>
+          <view class="data-cell star-cell {{item.isTotal ? 'total-score' : ''}}">
+            <!-- 统一使用普通的星星容器，不再区分EPS综合评分 -->
+            <view class="star-rating">
+              <text wx:for="{{item.stars}}" wx:for-item="star" wx:key="*this" 
+                    class="{{star.class || 'star ' + star.type}}">★</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成长性分析 -->
+  <view class="chart-section">
+    <text class="section-title">成长性分析</text>
+
+    <!-- 第一个图的标题和Toggle按钮 -->
+    <view class="eps-chart-header">
+      <text class="eps-chart-title">EPS分析</text>
+      <view class="eps-mode-toggle">
+        <view class="toggle-btn {{epsMode === 'quarter' ? 'active' : ''}}"
+              bindtap="onEpsModeChange" data-mode="quarter">单季</view>
+        <view class="toggle-btn {{epsMode === 'accumulated' ? 'active' : ''}}"
+              bindtap="onEpsModeChange" data-mode="accumulated">累计</view>
+      </view>
+    </view>
+
+    <!-- 第一个图：EPS柱状图 + 同比增长趋势线 -->
+    <view class="eps-bar-chart-container">
+      <canvas canvas-id="epsBarChart" class="eps-bar-chart"></canvas>
+    </view>
+
+    <!-- 第二个图：ROE分析 -->
+    <view class="eps-bar-chart-container" style="margin-top: 30rpx;">
+      <canvas canvas-id="roeBarChart" class="eps-bar-chart"></canvas>
+    </view>
+  </view>
+
+</view>
